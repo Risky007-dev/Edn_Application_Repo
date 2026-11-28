@@ -189,11 +189,10 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
       <div class="footer-bottom-container">
         <p class="copyright">&copy; ${new Date().getFullYear()} Tutor Time with Teacher Cassie. All rights reserved.</p>
         ${photoCredit ? `<p class="footer-photo-credit">${escapeHtml(photoCredit)}</p>` : ''}
-        <div class="footer-meta-links" data-todo="legal">
+        <div class="footer-meta-links">
           <a href="/privacy">Privacy Policy</a>
           <span class="sep" aria-hidden="true">&bull;</span>
           <a href="/terms">Terms of Service</a>
-          <span class="todo-badge">Draft policies under review</span>
         </div>
       </div>
     </div>

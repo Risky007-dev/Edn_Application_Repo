@@ -152,64 +152,56 @@ function extractVisitorPrivacySection(md) {
 }
 
 function renderPrivacyPage() {
-  const chatbotPrivacyMd = readLegalDoc('CHATBOT_PRIVACY_WORDING.md');
-  const visitorChatbotMd = extractVisitorPrivacySection(chatbotPrivacyMd);
+  const privacyMd = readLegalDoc('PRIVACY_POLICY.md');
 
   const bodyHtml = `
     <section class="page-hero">
       <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="lead">How Tutor Time with Teacher Cassie &amp; Popcorn Math handles parent and visitor information.</p>
+        <p class="lead">How Tutor Time handles parent, school, applicant, and visitor information.</p>
       </div>
     </section>
 
     <section class="page-section">
       <div class="container legal-document-container">
-        ${renderDraftBanner()}
-
-        <div class="service-notice mb-4" data-todo="legal">
-          <p><strong>Full Privacy Policy coming soon.</strong> The complete Privacy Policy is awaiting owner and legal counsel review prior to public launch.</p>
-        </div>
-
-        <div class="legal-section" data-todo="legal" id="chatbot">
-          ${markdownToHtml(visitorChatbotMd)}
+        <div class="legal-section" id="chatbot">
+          ${markdownToHtml(privacyMd)}
         </div>
       </div>
     </section>
   `;
 
   return renderLayout({
-    title: 'Privacy Policy (Draft)',
-    description: 'Draft Privacy Policy and AI Assistant Disclosure for Tutor Time and Popcorn Math.',
+    title: 'Privacy Policy',
+    description: 'Privacy Policy and AI Assistant Disclosure for Tutor Time.',
     bodyHtml,
     currentPath: '/privacy'
   });
 }
 
 function renderTermsPage() {
+  const termsMd = readLegalDoc('TERMS_OF_SERVICE.md');
+
   const bodyHtml = `
     <section class="page-hero">
       <div class="container">
         <h1>Terms of Service</h1>
-        <p class="lead">Terms governing public access to Tutor Time with Teacher Cassie &amp; Popcorn Math.</p>
+        <p class="lead">Terms governing public access to Tutor Time and Popcorn Math.</p>
       </div>
     </section>
 
     <section class="page-section">
       <div class="container legal-document-container">
-        ${renderDraftBanner()}
-
-        <div class="service-notice mb-4" data-todo="legal">
-          <h2>Terms of Use coming soon</h2>
-          <p>The Terms of Service for Tutor Time with Teacher Cassie and Popcorn Math are currently being finalised and are awaiting owner and legal counsel review.</p>
+        <div class="legal-section">
+          ${markdownToHtml(termsMd)}
         </div>
       </div>
     </section>
   `;
 
   return renderLayout({
-    title: 'Terms of Service (Draft)',
-    description: 'Draft Terms of Service for Tutor Time and Popcorn Math.',
+    title: 'Terms of Service',
+    description: 'Terms of Service for Tutor Time.',
     bodyHtml,
     currentPath: '/terms'
   });

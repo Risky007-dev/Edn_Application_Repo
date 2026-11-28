@@ -55,9 +55,9 @@ async function run() {
   try {
     const privacy = await httpGet('/privacy');
     assert('GET /privacy returns HTTP 200', privacy.status === 200, `got ${privacy.status}`);
-    assert('/privacy displays "Draft, pending review" banner', privacy.body.includes('Draft, pending review'));
-    assert('/privacy preserves data-todo="legal" markers', privacy.body.includes('data-todo="legal"'));
-    assert('/privacy renders visitor-facing Chatbot Privacy wording', privacy.body.includes('Tutor Time Helper') && privacy.body.includes('Zero Personal Data Collection'));
+    assert('/privacy does NOT show draft banner', !privacy.body.includes('Draft, pending review') && !privacy.body.includes('coming soon'));
+    assert('/privacy identifies Tutor Time & Anguilla', privacy.body.includes('Tutor Time') && privacy.body.includes('Anguilla'));
+    assert('/privacy renders Chatbot Privacy wording', privacy.body.includes('Tutor Time Helper') && privacy.body.includes('Zero Personal Data Collection'));
     assert('/privacy discloses Readiness Check zero-storage, voluntary chatbot result sharing, and booking attachment (approved copy)',
       privacy.body.includes('Readiness Check Result Sharing') &&
       privacy.body.includes('Talk about my results') &&
@@ -67,9 +67,8 @@ async function run() {
 
     const terms = await httpGet('/terms');
     assert('GET /terms returns HTTP 200', terms.status === 200, `got ${terms.status}`);
-    assert('/terms displays "Draft, pending review" banner', terms.body.includes('Draft, pending review'));
-    assert('/terms preserves data-todo="legal" markers', terms.body.includes('data-todo="legal"'));
-    assert('/terms displays neutral "Terms of Use coming soon" notice', terms.body.includes('Terms of Use coming soon'));
+    assert('/terms does NOT show draft banner', !terms.body.includes('Draft, pending review') && !terms.body.includes('coming soon'));
+    assert('/terms includes Tutor Time, Effective Date, and Anguilla Governing Law', terms.body.includes('Tutor Time') && terms.body.includes('Effective Date') && terms.body.includes('Anguilla'));
     assert('/terms does NOT expose internal inventory or ClickUp IDs', !terms.body.includes('Policy Document Inventory') && !terms.body.includes('ClickUp') && !terms.body.includes('CONFIDENTIAL'));
   } finally {
     serverProc.kill();
