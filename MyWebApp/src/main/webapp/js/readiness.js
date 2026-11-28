@@ -27,6 +27,10 @@
     happy: '<path d="M41 66 Q50 76 59 66 Z" fill="#D94848" stroke="#1A365D" stroke-width="2" stroke-linejoin="round"/>'
   };
 
+  function isReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
   function updateMascotReaction(expression, speechText) {
     var mascotEl = document.getElementById('readiness-mascot');
     var speechEl = document.getElementById('readiness-speech-text');
@@ -36,17 +40,29 @@
 
       if (mascotEl.tagName && mascotEl.tagName.toLowerCase() === 'img') {
         var exprAttr = mascotEl.getAttribute('data-expressions');
-        if (exprAttr) {
-          try {
-            var exprMap = JSON.parse(exprAttr);
-            if (exprMap && exprMap[expression]) {
-              mascotEl.setAttribute('src', exprMap[expression]);
-            }
-          } catch (e) {
-            // Fall back to CSS expression state
+        var stillAttr = mascotEl.getAttribute('data-stills');
+        var nextSrc = null;
+        var nextStill = null;
+        try {
+          var exprMap = exprAttr ? JSON.parse(exprAttr) : null;
+          var stillMap = stillAttr ? JSON.parse(stillAttr) : null;
+          if (exprMap && exprMap[expression]) nextSrc = exprMap[expression];
+          if (stillMap && stillMap[expression]) nextStill = stillMap[expression];
+        } catch (e) {
+          // Fall back to CSS expression state
+        }
+        var chosenSrc = (isReducedMotion() && nextStill) ? nextStill : (nextSrc || nextStill);
+        if (chosenSrc) {
+          mascotEl.setAttribute('src', chosenSrc);
+        }
+        var parentPic = mascotEl.parentElement;
+        if (parentPic && parentPic.tagName && parentPic.tagName.toLowerCase() === 'picture') {
+          var sourceEl = parentPic.querySelector('source');
+          if (sourceEl) {
+            sourceEl.setAttribute('srcset', nextStill || nextSrc || '');
           }
         }
-        mascotEl.setAttribute('alt', 'Tutor Time Guide avatar (' + expression + ')');
+        mascotEl.setAttribute('alt', 'Teacher Cassie (' + expression + ')');
       } else {
         var mouth = mascotEl.querySelector('path[d*="Q50"], path[d*="66 Q50"]');
         if (mouth && mascotSvgs[expression]) {
@@ -305,7 +321,7 @@
       var chosenLabel = document.getElementById('label-' + selectedIndex);
       if (chosenLabel) chosenLabel.classList.add('option-incorrect');
       streak = 0;
-      updateMascotReaction('happy', 'Nice try! Read the explanation below to see why option ' + ['A', 'B', 'C', 'D'][q.correctIndex] + ' is correct.');
+      updateMascotReaction('tryAgain', 'Nice try! Read the explanation below to see why option ' + ['A', 'B', 'C', 'D'][q.correctIndex] + ' is correct.');
     } else {
       streak++;
       if (streak > maxStreak) maxStreak = streak;
@@ -407,6 +423,32 @@
     };
   }
 
+  function launchLightConfetti() {
+    if (isReducedMotion()) return;
+    var hero = document.querySelector('.readiness-hero-section') || document.body;
+    if (!hero) return;
+    var existing = document.getElementById('readiness-confetti-burst');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    var burst = document.createElement('div');
+    burst.id = 'readiness-confetti-burst';
+    burst.className = 'readiness-confetti-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    var colors = ['#F5A623', '#F8E71C', '#2E75B6', '#3D1E6D', '#008844'];
+    for (var i = 0; i < 24; i++) {
+      var piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.left = ((i * 4.1 + (i % 3) * 2) % 96 + 2) + '%';
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.animationDelay = ((i % 6) * 0.08) + 's';
+      piece.style.animationDuration = (1.4 + (i % 4) * 0.25) + 's';
+      burst.appendChild(piece);
+    }
+    hero.appendChild(burst);
+    setTimeout(function () {
+      if (burst.parentNode) burst.parentNode.removeChild(burst);
+    }, 2800);
+  }
+
   function renderResultsScreen() {
     var container = document.getElementById('readiness-card');
     var liveRegion = document.getElementById('readiness-live-announcer');
@@ -420,6 +462,7 @@
     var rec = resolveRecommendation(activeSubject, correctCount);
 
     updateMascotReaction('celebrating', bandInfo.mascotCheer);
+    launchLightConfetti();
 
     var bookUrl = '/book?rcSubject=' + encodeURIComponent(activeSubject) +
       '&rcScore=' + encodeURIComponent(String(correctCount)) +

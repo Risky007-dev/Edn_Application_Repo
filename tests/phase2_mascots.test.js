@@ -27,15 +27,20 @@ console.log('================================================================\n'
 
 console.log('--- 1. Tutor Time Guide Mascot Component ---');
 const guideNeutral = renderGuideMascot({ expression: 'neutral', size: 80 });
-assert('Guide Mascot renders SVG element', guideNeutral.includes('<svg') && guideNeutral.includes('</svg>'));
-assert('Guide Mascot includes TODO(mascot) comment for Kashamar swap', guideNeutral.includes('<!-- TODO(mascot): Final cartoon of Kashamar will be swapped in here -->'));
-assert('Guide Mascot declares role="img"', guideNeutral.includes('role="img"'));
-assert('Guide Mascot has accessible aria-label with expression', guideNeutral.includes('aria-label="Tutor Time Guide avatar (neutral)"'));
+assert('Guide Mascot defaults to Teacher Cassie <img> element', guideNeutral.includes('<img') && guideNeutral.includes('/assets/mascots/cassie.png'));
+assert('Guide Mascot has accessible alt with expression', guideNeutral.includes('alt="Teacher Cassie — Tutor Time Guide (neutral)"'));
 
-for (const exp of ['happy', 'thinking', 'celebrating']) {
+for (const exp of ['heroLoop', 'pointing', 'explaining', 'celebrating']) {
   const guideExp = renderGuideMascot({ expression: exp });
-  assert(`Guide Mascot supports expression: ${exp}`, guideExp.includes(`avatar (${exp})`));
+  assert(`Guide Mascot wraps animated expression ${exp} in <picture> with reduced-motion still fallback`,
+    guideExp.includes('<picture') && guideExp.includes('prefers-reduced-motion: reduce'));
 }
+
+const guideSvgFallback = renderGuideMascot({ expression: 'neutral', size: 80, assetConfig: { imagePath: null, expressions: null } });
+assert('Guide Mascot SVG fallback renders <svg> element', guideSvgFallback.includes('<svg') && guideSvgFallback.includes('</svg>'));
+assert('Guide Mascot SVG fallback includes TODO(mascot) comment', guideSvgFallback.includes('<!-- TODO(mascot): Final cartoon of Kashamar will be swapped in here -->'));
+assert('Guide Mascot SVG fallback declares role="img"', guideSvgFallback.includes('role="img"'));
+assert('Guide Mascot SVG fallback has accessible aria-label', guideSvgFallback.includes('aria-label="Tutor Time Guide avatar (neutral)"'));
 
 console.log('\n--- 2. Popcorn Math Bucket Mascot Component ---');
 const bucketNeutral = renderBucketMascot({ expression: 'neutral', size: 90 });
@@ -55,9 +60,9 @@ assert('Speech bubble renders role="region"', bubbleHtml.includes('role="region"
 assert('Speech bubble displays text', bubbleHtml.includes('Hello learner!'));
 
 const homeHtml = renderHomePage();
-assert('Homepage renders guide mascot in hero', homeHtml.includes('class="mascot-guide animated"'));
+assert('Homepage renders guide mascot in hero', homeHtml.includes('mascot-hero-main') && homeHtml.includes('Animate_mascot_image_loop.webp'));
 assert('Homepage renders guide speech bubble', homeHtml.includes('class="mascot-speech-bubble"'));
-assert('Homepage includes TODO(mascot) comment', homeHtml.includes('TODO(mascot)'));
+assert('Homepage renders services pointer and CTA pointer', homeHtml.includes('Teacher_pointing_in_direction.webp') && homeHtml.includes('pointing_right.png'));
 
 console.log('\n--- 4. Prefers-Reduced-Motion CSS Verification ---');
 const componentsCss = fs.readFileSync(path.join(__dirname, '../MyWebApp/src/main/webapp/css/components.css'), 'utf8');
@@ -88,9 +93,9 @@ assert('Swapped expression map embeds data-expressions JSON for client reaction 
 
 console.log('\n--- 6. Bucket Mascot Swappable Config & Safe Local Preview Exclusions ---');
 const config = require('../src/shared/config');
-assert('Default config keeps Guide and Bucket mascots on SVG fallback (null imagePath)',
+assert('Default config enables Teacher Cassie Guide artwork and keeps Bucket on SVG fallback',
   config.mascots && config.mascots.guide && config.mascots.bucket &&
-  (process.env.GUIDE_MASCOT_IMAGE_PATH || process.env.GUIDE_MASCOT_EXPRESSIONS_DIR ? true : config.mascots.guide.imagePath === null) &&
+  (process.env.GUIDE_MASCOT_IMAGE_PATH || process.env.GUIDE_MASCOT_EXPRESSIONS_DIR ? true : config.mascots.guide.imagePath === '/assets/mascots/cassie.png') &&
   (process.env.BUCKET_MASCOT_IMAGE_PATH ? true : config.mascots.bucket.imagePath === null));
 
 const bucketSwappedSingle = renderBucketMascot({

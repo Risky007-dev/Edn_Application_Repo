@@ -33,14 +33,13 @@ module.exports = {
   tutoringPrintableChecklist: true,
   faultInjectionEnabled: process.env.FAULT_INJECTION_ENABLED === 'true',
 
-  // Swappable Mascot Asset Configuration (SVGs remain default until approved artwork is configured)
+  // Swappable Mascot Asset Configuration (SVGs remain default unless configured or approved assets are active)
   mascots: {
     guide: {
-      // Set GUIDE_MASCOT_IMAGE_PATH (e.g. '/assets/mascots/kashamar.png') or
-      // GUIDE_MASCOT_EXPRESSIONS_DIR (e.g. '/assets/mascots-local-preview') to swap in artwork.
+      // Set GUIDE_MASCOT_IMAGE_PATH or GUIDE_MASCOT_EXPRESSIONS_DIR to override the default Teacher Cassie artwork.
       imagePath: process.env.GUIDE_MASCOT_IMAGE_PATH || (process.env.GUIDE_MASCOT_EXPRESSIONS_DIR
         ? `${process.env.GUIDE_MASCOT_EXPRESSIONS_DIR.replace(/\/+$/, '')}/guide-neutral.jpg`
-        : null),
+        : '/assets/mascots/cassie.png'),
       expressions: process.env.GUIDE_MASCOT_EXPRESSIONS_DIR
         ? {
             neutral: `${process.env.GUIDE_MASCOT_EXPRESSIONS_DIR.replace(/\/+$/, '')}/guide-neutral.jpg`,
@@ -48,8 +47,28 @@ module.exports = {
             thinking: `${process.env.GUIDE_MASCOT_EXPRESSIONS_DIR.replace(/\/+$/, '')}/guide-thinking.jpg`,
             celebrating: `${process.env.GUIDE_MASCOT_EXPRESSIONS_DIR.replace(/\/+$/, '')}/guide-celebrating.jpg`
           }
-        : null,
-      alt: 'Tutor Time Guide avatar'
+        : {
+            neutral: '/assets/mascots/cassie.png',
+            happy: '/assets/mascots/cassie.png',
+            heroLoop: '/assets/mascots/Animate_mascot_image_loop.webp',
+            pointing: '/assets/mascots/Teacher_pointing_in_direction.webp',
+            pointingRight: '/assets/mascots/pointing_right.png',
+            explaining: '/assets/mascots/Teacher_explaining_lesson.webp',
+            teaching: '/assets/mascots/teaching.png',
+            thinking: '/assets/mascots/teaching.png',
+            celebrating: '/assets/mascots/Animate_mascot_celebrating.webp',
+            celebratingStill: '/assets/mascots/celebration.png',
+            tryAgain: '/assets/mascots/try_again.png'
+          },
+      stills: process.env.GUIDE_MASCOT_EXPRESSIONS_DIR
+        ? null
+        : {
+            heroLoop: '/assets/mascots/cassie.png',
+            pointing: '/assets/mascots/pointing_right.png',
+            explaining: '/assets/mascots/teaching.png',
+            celebrating: '/assets/mascots/celebration.png'
+          },
+      alt: 'Teacher Cassie — Tutor Time Guide'
     },
     bucket: {
       // Set BUCKET_MASCOT_IMAGE_PATH (e.g. '/assets/mascots/popcorn-bucket.png') for illustrated

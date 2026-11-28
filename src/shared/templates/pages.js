@@ -37,7 +37,12 @@ function renderHoneypot() {
 
 // Helper for form feedback message area
 function renderFormStatus(formId) {
-  return `<div id="${formId}-status" class="form-status" aria-live="polite" role="status"></div>`;
+  const expr = (config.mascots && config.mascots.guide && config.mascots.guide.expressions) || {};
+  const stills = (config.mascots && config.mascots.guide && config.mascots.guide.stills) || {};
+  const successSrc = expr.celebrating || expr.neutral || '';
+  const successStill = stills.celebrating || expr.celebratingStill || successSrc;
+  const errorSrc = expr.tryAgain || expr.neutral || '';
+  return `<div id="${formId}-status" class="form-status" aria-live="polite" role="status" data-mascot-success="${escapeHtml(successSrc)}" data-mascot-success-still="${escapeHtml(successStill)}" data-mascot-error="${escapeHtml(errorSrc)}"></div>`;
 }
 
 // 1. Home Page (/)
@@ -66,16 +71,18 @@ function renderHomePage() {
             <p class="hero-tagline">${escapeHtml(hp.tagline.text)}</p>
             <p class="hero-subhead">${escapeHtml(hp.subhead.text)}</p>
 
-            <div class="hero-ctas">
-              <a href="/book" class="btn btn-primary btn-large">${escapeHtml(hp.ctaBook.text)}</a>
-              <a href="#programmes" class="btn btn-secondary btn-large">${escapeHtml(hp.ctaExplore.text)}</a>
+            <div class="hero-ctas hero-cta-with-mascot">
+              ${renderGuideMascot({ expression: 'pointingRight', width: 92, height: 123, className: 'mascot-cta-pointer', decorative: true })}
+              <div class="hero-cta-buttons">
+                <a href="/book" class="btn btn-primary btn-large">${escapeHtml(hp.ctaBook.text)}</a>
+                <a href="#programmes" class="btn btn-secondary btn-large">${escapeHtml(hp.ctaExplore.text)}</a>
+              </div>
             </div>
           </div>
 
-          <div class="hero-mascot-wrapper hero-mascot-compact">
-            <!-- TODO(mascot): Final cartoon of Kashamar will be swapped in here -->
-            ${renderGuideMascot({ expression: 'happy', size: 84, className: 'animated' })}
-            ${renderSpeechBubble({ text: escapeHtml(hp.mascotGreeting ? hp.mascotGreeting.text : "Hi! I'm your Tutor Time guide. Ready to explore learning that pops?") })}
+          <div class="hero-mascot-wrapper hero-mascot-featured">
+            ${renderGuideMascot({ expression: 'heroLoop', width: 220, height: 391, className: 'mascot-hero-main animated', eager: true, alt: 'Teacher Cassie welcoming students to Tutor Time' })}
+            ${renderSpeechBubble({ text: escapeHtml(hp.mascotGreeting ? hp.mascotGreeting.text : "Hi! I'm Teacher Cassie, your Tutor Time guide. Ready to explore learning that pops?") })}
           </div>
         </div>
       </div>
@@ -84,9 +91,14 @@ function renderHomePage() {
     <!-- Screen 2: Four Core Educational Pathways (Warm Cream Ground) -->
     <section id="programmes" class="programmes-section pathways-cream">
       <div class="container">
-        <div class="section-header-left">
-          <h2>Our Core Educational Pathways</h2>
-          <p>Personalised learning experiences designed to inspire confidence and steady academic progress.</p>
+        <div class="services-header-with-mascot">
+          <div class="services-mascot-guide">
+            ${renderGuideMascot({ expression: 'pointing', width: 135, height: 240, className: 'mascot-services-pointer', alt: 'Teacher Cassie pointing toward our core educational pathways' })}
+          </div>
+          <div class="section-header-left">
+            <h2>Our Core Educational Pathways</h2>
+            <p>Personalised learning experiences designed to inspire confidence and steady academic progress.</p>
+          </div>
         </div>
 
         <div class="pathways-grid">
@@ -227,10 +239,15 @@ function renderTraditionalTutoringPage() {
   const tut = content.services['traditional-tutoring'];
   const bodyHtml = `
     <div class="page-header header-tutoring">
-      <div class="container" data-canonical="Personalised Tutoring & Academic Support">
-        <span class="page-eyebrow">Service Overview</span>
-        <h1>${escapeHtml(tut.title.text)}</h1>
-        <p class="lead">${escapeHtml(tut.tagline.text)}</p>
+      <div class="container page-header-with-mascot" data-canonical="Personalised Tutoring & Academic Support">
+        <div class="page-header-copy">
+          <span class="page-eyebrow">Service Overview</span>
+          <h1>${escapeHtml(tut.title.text)}</h1>
+          <p class="lead">${escapeHtml(tut.tagline.text)}</p>
+        </div>
+        <div class="page-header-mascot">
+          ${renderGuideMascot({ expression: 'teaching', width: 120, height: 161, className: 'mascot-header-guide', alt: 'Teacher Cassie teaching with her tablet' })}
+        </div>
       </div>
     </div>
 
@@ -266,11 +283,16 @@ function renderConciergePage() {
   const cng = content.services.concierge;
   const bodyHtml = `
     <div class="page-header header-concierge">
-      <div class="container">
-        <span class="page-eyebrow">Premium Academic Management</span>
-        <h1>${escapeHtml(cng.title.text)}</h1>
-        <p class="lead">${escapeHtml(cng.headline.text)}</p>
-        <p class="sublead">${escapeHtml(cng.tagline.text)}</p>
+      <div class="container page-header-with-mascot">
+        <div class="page-header-copy">
+          <span class="page-eyebrow">Premium Academic Management</span>
+          <h1>${escapeHtml(cng.title.text)}</h1>
+          <p class="lead">${escapeHtml(cng.headline.text)}</p>
+          <p class="sublead">${escapeHtml(cng.tagline.text)}</p>
+        </div>
+        <div class="page-header-mascot">
+          ${renderGuideMascot({ expression: 'teaching', width: 120, height: 161, className: 'mascot-header-guide', alt: 'Teacher Cassie teaching with her tablet' })}
+        </div>
       </div>
     </div>
 
@@ -389,10 +411,15 @@ function renderSpecialistSupportPage() {
   const spec = content.services['specialist-support'];
   const bodyHtml = `
     <div class="page-header header-specialist">
-      <div class="container">
-        <span class="page-eyebrow">Differentiated Instruction</span>
-        <h1>${escapeHtml(spec.title.text)}</h1>
-        <p class="lead">${escapeHtml(spec.tagline.text)}</p>
+      <div class="container page-header-with-mascot">
+        <div class="page-header-copy">
+          <span class="page-eyebrow">Differentiated Instruction</span>
+          <h1>${escapeHtml(spec.title.text)}</h1>
+          <p class="lead">${escapeHtml(spec.tagline.text)}</p>
+        </div>
+        <div class="page-header-mascot">
+          ${renderGuideMascot({ expression: 'teaching', width: 120, height: 161, className: 'mascot-header-guide', alt: 'Teacher Cassie teaching with her tablet' })}
+        </div>
       </div>
     </div>
 
@@ -862,10 +889,15 @@ function renderResourcesPage() {
   const rp = content.resourcesPage;
   const bodyHtml = `
     <div class="page-header header-resources">
-      <div class="container" data-canonical="Educational Resources">
-        <span class="page-eyebrow">Resources</span>
-        <h1>${escapeHtml(rp.headline.text)}</h1>
-        <p class="lead">${escapeHtml(rp.details.text)}</p>
+      <div class="container page-header-with-mascot" data-canonical="Educational Resources">
+        <div class="page-header-copy">
+          <span class="page-eyebrow">Resources</span>
+          <h1>${escapeHtml(rp.headline.text)}</h1>
+          <p class="lead">${escapeHtml(rp.details.text)}</p>
+        </div>
+        <div class="page-header-mascot">
+          ${renderGuideMascot({ expression: 'teaching', width: 120, height: 161, className: 'mascot-header-guide', alt: 'Teacher Cassie teaching with her tablet' })}
+        </div>
       </div>
     </div>
 
@@ -940,8 +972,7 @@ function renderReadinessCheckPage() {
           <p class="readiness-page-subhead">${escapeHtml(rp.subhead.text)}</p>
 
           <div class="readiness-mascot-row">
-            <!-- TODO(mascot): Final cartoon of Kashamar will be swapped in here -->
-            ${renderGuideMascot({ expression: 'happy', size: 88, id: 'readiness-mascot' })}
+            ${renderGuideMascot({ expression: 'explaining', width: 140, height: 249, id: 'readiness-mascot', eager: true, className: 'mascot-readiness-guide', alt: 'Teacher Cassie explaining the CPEA Readiness Check' })}
             ${renderSpeechBubble({ text: "Welcome! Pick Mathematics or Language Arts to try 10 sample questions together.", id: 'readiness-speech-text' })}
           </div>
 
@@ -1014,8 +1045,11 @@ function renderNotFoundPage(requestedPath = '') {
     </div>
 
     <div class="container content-container text-center">
-      <section class="content-block">
-        <p>Here are the best places to continue exploring Tutor Time with Teacher Cassie and Popcorn Math:</p>
+      <section class="content-block not-found-mascot-block">
+        <div class="not-found-mascot-wrap">
+          ${renderGuideMascot({ expression: 'tryAgain', width: 180, height: 241, className: 'mascot-404', alt: 'Teacher Cassie encouraging you to try another page' })}
+        </div>
+        <p class="not-found-encourage">No worries &mdash; let&rsquo;s get you back on track! Here are the best places to continue exploring Tutor Time with Teacher Cassie and Popcorn Math:</p>
         <div class="hero-ctas justify-center mt-4">
           <a href="/" class="btn btn-primary">Return Home</a>
           <a href="/services/popcorn-math" class="btn btn-secondary">Explore Popcorn Math</a>
