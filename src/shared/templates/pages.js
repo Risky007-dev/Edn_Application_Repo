@@ -71,12 +71,9 @@ function renderHomePage() {
             <p class="hero-tagline">${escapeHtml(hp.tagline.text)}</p>
             <p class="hero-subhead">${escapeHtml(hp.subhead.text)}</p>
 
-            <div class="hero-ctas hero-cta-with-mascot">
-              ${renderGuideMascot({ expression: 'pointingRight', width: 92, height: 123, className: 'mascot-cta-pointer', decorative: true })}
-              <div class="hero-cta-buttons">
-                <a href="/book" class="btn btn-primary btn-large">${escapeHtml(hp.ctaBook.text)}</a>
-                <a href="#programmes" class="btn btn-secondary btn-large">${escapeHtml(hp.ctaExplore.text)}</a>
-              </div>
+            <div class="hero-ctas">
+              <a href="/book" class="btn btn-primary btn-large">${escapeHtml(hp.ctaBook.text)}</a>
+              <a href="#programmes" class="btn btn-secondary btn-large">${escapeHtml(hp.ctaExplore.text)}</a>
             </div>
           </div>
 

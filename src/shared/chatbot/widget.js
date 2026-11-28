@@ -8,20 +8,20 @@ const config = require('../config');
 
 function renderChatWidget({ available = true } = {}) {
   const guideIcon = renderGuideMascot({
-    expression: 'neutral',
-    width: 56,
-    height: 75,
+    expression: 'chat',
+    width: 64,
+    height: 64,
     className: 'chatbot-breakout-img chatbot-launcher-cassie',
     decorative: true
   });
   const guideHeaderAvatar = renderGuideMascot({
-    expression: 'neutral',
-    width: 68,
-    height: 91,
+    expression: 'chat',
+    width: 78,
+    height: 78,
     className: 'chatbot-breakout-img chatbot-header-cassie',
     decorative: true
   });
-  const msgAvatarSrc = (config.mascots && config.mascots.guide && (config.mascots.guide.expressions?.neutral || config.mascots.guide.imagePath)) || '';
+  const msgAvatarSrc = (config.mascots && config.mascots.guide && (config.mascots.guide.expressions?.chat || config.mascots.guide.expressions?.neutral || config.mascots.guide.imagePath)) || '';
   const msgAvatarHtml = msgAvatarSrc
     ? `<img src="${msgAvatarSrc}" alt="" aria-hidden="true" class="chatbot-msg-avatar" width="28" height="28" loading="lazy" decoding="async">`
     : '';

@@ -62,7 +62,7 @@ assert('Speech bubble displays text', bubbleHtml.includes('Hello learner!'));
 const homeHtml = renderHomePage();
 assert('Homepage renders guide mascot in hero', homeHtml.includes('mascot-hero-main') && homeHtml.includes('Animate_mascot_image_loop.webp'));
 assert('Homepage renders guide speech bubble', homeHtml.includes('class="mascot-speech-bubble"'));
-assert('Homepage renders services pointer and CTA pointer', homeHtml.includes('Teacher_pointing_in_direction.webp') && homeHtml.includes('pointing_right.png'));
+assert('Homepage renders services pointer', homeHtml.includes('Teacher_pointing_in_direction.webp'));
 
 console.log('\n--- 4. Prefers-Reduced-Motion CSS Verification ---');
 const componentsCss = fs.readFileSync(path.join(__dirname, '../MyWebApp/src/main/webapp/css/components.css'), 'utf8');

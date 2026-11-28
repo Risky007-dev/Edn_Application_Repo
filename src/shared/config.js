@@ -49,6 +49,7 @@ module.exports = {
           }
         : {
             neutral: '/assets/mascots/cassie.png',
+            chat: '/assets/mascots/cassie-chat.png',
             happy: '/assets/mascots/cassie.png',
             heroLoop: '/assets/mascots/Animate_mascot_image_loop.webp',
             pointing: '/assets/mascots/Teacher_pointing_in_direction.webp',
