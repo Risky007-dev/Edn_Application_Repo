@@ -125,45 +125,41 @@
   --transition-normal: 250ms ease;
 
   /* ==========================================================================
-     4. DEFAULT THEME: BRIGHT, WARM & PLAYFUL (KIDS & FAMILY EDUCATION)
+     4. DEFAULT THEME: BRIGHT SCHOOL PALETTE (ROYAL PURPLE, SOFT LAVENDER, WHITE)
      ========================================================================== */
-  --color-bg-primary: #FFFDF9;
-  --color-bg-secondary: #FFF8EE;
-  --color-bg-subtle: #F6F3EB;
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #FAF5FF;
+  --color-bg-subtle: #F3E8FF;
   --color-card-bg: #FFFFFF;
-  --color-card-border: #EFE7DA;
-  --color-border-subtle: #E8E0D2;
-  --color-text-primary: #1C2434;
-  --color-text-secondary: #4A5568;
-  --color-text-muted: #718096;
+  --color-card-border: #E9D5FF;
+  --color-border-subtle: #EDE9FE;
+  --color-text-primary: #1E1B4B;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #6B7280;
   --color-input-bg: #FFFFFF;
-  --color-input-border: #CBD5E1;
-  --color-header-bg: rgba(255, 253, 249, 0.94);
-  --color-mobile-nav-bg: rgba(255, 253, 249, 0.98);
+  --color-input-border: #D8B4FE;
+  --color-header-bg: rgba(255, 255, 255, 0.96);
+  --color-mobile-nav-bg: rgba(255, 255, 255, 0.98);
   --color-dropdown-bg: #FFFFFF;
-  --color-footer-bg: #F9F5EC;
-  --color-footer-border: #E8E0D2;
-  --color-hero-bg: radial-gradient(circle at 50% 20%, rgba(255, 208, 0, 0.18), rgba(72, 209, 204, 0.12), transparent 70%);
+  --color-footer-bg: #4C1D95;
+  --color-footer-border: rgba(255, 255, 255, 0.14);
+  --color-hero-bg: #FAF5FF;
 
-  --shadow-sm: 0 2px 8px rgba(180, 100, 20, 0.05);
-  --shadow-md: 0 8px 24px rgba(180, 100, 20, 0.08);
-  --shadow-lg: 0 16px 36px rgba(180, 100, 20, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 2px 8px rgba(76, 29, 149, 0.06);
+  --shadow-md: 0 8px 24px rgba(76, 29, 149, 0.1);
+  --shadow-lg: 0 16px 36px rgba(76, 29, 149, 0.12);
 
-  --body-bg-gradient:
-    radial-gradient(900px 500px at 10% -5%, rgba(255, 208, 0, 0.15) 0%, transparent 60%),
-    radial-gradient(800px 500px at 90% 10%, rgba(72, 209, 204, 0.15) 0%, transparent 60%),
-    linear-gradient(170deg, var(--color-bg-primary), var(--color-bg-secondary));
+  --body-bg-gradient: #FFFFFF;
 
   /* ==========================================================================
      5. SERVICE BRAND COLOR TOKENS
-     Owner: Update values below when finalized brand guidelines are delivered.
      ========================================================================== */
 
-  /* --- Tutor Time Main Platform (Deep Turquoise in light mode for readability) --- */
-  --color-brand-tt-primary: #00A896;
-  --color-brand-tt-secondary: #FF7C24;
-  --color-brand-tt-accent: #028090;
-  --color-brand-tt-bg-glow: rgba(0, 168, 150, 0.12);
+  /* --- Tutor Time Main Platform (Royal Purple & Warm Lilac) --- */
+  --color-brand-tt-primary: #5B21B6;
+  --color-brand-tt-secondary: #7C3AED;
+  --color-brand-tt-accent: #4C1D95;
+  --color-brand-tt-bg-glow: rgba(91, 33, 182, 0.1);
 
   /* --- Service 1: Popcorn Math (From Official Logo) --- */
   --color-brand-popcorn-primary: #E62B25;

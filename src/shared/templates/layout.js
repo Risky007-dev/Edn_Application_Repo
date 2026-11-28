@@ -135,6 +135,12 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
   ${showChatbot ? `${renderChatWidget({ available: chatbotAvailable })}\n  <script src="/js/chatbot.js"></script>` : '<!-- TODO: AI Chatbot disabled via FEATURES_CHATBOT_ENABLED=false -->'}
 
   <footer class="site-footer">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path d="M0,48 C280,8 520,68 840,34 C1120,4 1300,48 1440,26 L1440,72 L0,72 Z" fill="#7C3AED" opacity="0.35"/>
+        <path d="M0,56 C320,24 640,70 980,38 C1220,16 1360,46 1440,38 L1440,72 L0,72 Z" fill="var(--color-footer-bg)"/>
+      </svg>
+    </div>
     <div class="footer-container">
       <div class="footer-column">
         <div class="footer-brand">

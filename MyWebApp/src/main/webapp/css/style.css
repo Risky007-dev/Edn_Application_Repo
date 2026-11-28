@@ -800,9 +800,28 @@ h1, h2, h3, h4, h5, h6,
 .site-footer {
   margin-top: auto;
   background: var(--color-footer-bg);
-  border-top: 1px solid var(--color-footer-border);
-  padding-top: var(--space-12);
+  color: #F5F3FF;
+  padding-top: var(--space-8);
+  position: relative;
   transition: background-color var(--transition-normal);
+}
+
+.footer-wave {
+  background: var(--color-bg-secondary);
+  line-height: 0;
+  margin-top: calc(var(--space-8) * -1);
+  margin-bottom: var(--space-8);
+}
+
+.footer-wave svg {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+.site-footer h3,
+.site-footer h4 {
+  color: #FFFFFF;
 }
 
 .footer-container {
@@ -831,13 +850,13 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .footer-tagline {
-  color: var(--color-text-secondary);
+  color: rgba(245, 243, 255, 0.88);
   font-size: var(--font-size-sm);
   margin-top: var(--space-3);
 }
 
 .footer-legal-notice {
-  color: var(--color-text-muted);
+  color: rgba(245, 243, 255, 0.72);
   font-size: var(--font-size-xs);
   margin-top: var(--space-2);
 }
@@ -852,20 +871,26 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .footer-links a {
-  color: var(--color-text-secondary);
+  color: rgba(245, 243, 255, 0.86);
   text-decoration: none;
   font-size: var(--font-size-sm);
   transition: color var(--transition-fast);
 }
 
 .footer-links a:hover {
-  color: var(--color-brand-tt-primary);
+  color: #FFFFFF;
+  text-decoration: underline;
 }
 
 .footer-bottom {
   margin-top: var(--space-10);
   border-top: 1px solid var(--color-footer-border);
   padding: var(--space-6) 0;
+  color: rgba(245, 243, 255, 0.75);
+}
+
+.footer-bottom a {
+  color: #FFFFFF;
 }
 
 .footer-bottom-container {
@@ -1302,8 +1327,9 @@ h1, h2, h3, h4, h5, h6,
    TASTE-SKILL EDITORIAL LANDING PAGE (Flat Grounds, Real Photos, Equal Edges)
    ========================================================================== */
 .hero-split-section {
-  background: var(--color-bg-primary);
+  background: var(--color-hero-bg);
   padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .hero-split-grid {
@@ -1352,12 +1378,10 @@ h1, h2, h3, h4, h5, h6,
   max-width: 62ch;
 }
 
-/* Screen 2: Pathways Grid (Flat Cream Ground) */
+/* Screen 2: Pathways Grid (Crisp White Ground) */
 .pathways-cream {
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-primary);
   padding: 3.5rem 0;
-  border-top: 1px solid var(--color-border-subtle);
-  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .pathways-grid {
@@ -1426,9 +1450,9 @@ h1, h2, h3, h4, h5, h6,
   border-bottom-color: currentColor;
 }
 
-/* Screen 3: Single Brand Band (Flat Deep Turquoise) */
+/* Screen 3: Single Brand Band (Royal Purple) */
 .brand-band-section {
-  background: #028090;
+  background: #4C1D95;
   color: #FFFFFF;
   padding: 3.75rem 0;
 }
@@ -1492,14 +1516,15 @@ h1, h2, h3, h4, h5, h6,
   padding: 0.38rem 0.85rem;
   border-radius: 8px;
   background: #FFFFFF;
-  color: #028090 !important;
+  color: #4C1D95 !important;
   font-size: 0.85rem;
 }
 
-/* Screen 4: Holiday Specials */
+/* Screen 4: Holiday Specials (Soft Lavender) */
 .holiday-section {
-  background: var(--color-bg-primary);
+  background: var(--color-bg-secondary);
   padding: 3.5rem 0;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .holiday-intro-grid {
