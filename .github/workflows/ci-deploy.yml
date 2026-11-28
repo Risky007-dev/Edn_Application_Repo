@@ -368,14 +368,28 @@ jobs:
           CLEAN_CF=$(echo "${CF_DOMAIN}" | tr '[:upper:]' '[:lower:]')
 
           if [ -n "$CLEAN_ALIAS" ] && [ "$CLEAN_ALIAS" = "$CLEAN_CF" ]; then
-            echo "Live DNS points to CloudFront (${CF_DOMAIN}); running full custom-domain smoke tests..."
-            node scripts/smoke-test.js \
-              --base-url=https://tutortime.ai \
-              --portal-url=https://checkin.tutortime.ai \
-              --redirect-url=https://popcornmaths.com \
-              --expect-redirect-status="$REDIR_CODE" \
-              --expect-noindex=false \
-              --expect-preview-banner=false
+            echo "Live DNS for tutortime.ai points to CloudFront (${CF_DOMAIN}); running custom-domain smoke tests..."
+            SMOKE_ARGS="--base-url=https://tutortime.ai --expect-noindex=false --expect-preview-banner=false"
+
+            CHECKIN_ALIAS=$(aws route53 list-resource-record-sets \
+              --hosted-zone-id "$TUTORTIME_ZONE_ID" \
+              --query "ResourceRecordSets[?Name=='checkin.tutortime.ai.' && Type=='A'].AliasTarget.DNSName | [0]" \
+              --output text 2>/dev/null || true)
+            CLEAN_CHECKIN=$(echo "${CHECKIN_ALIAS}" | sed 's/\.$//' | tr '[:upper:]' '[:lower:]')
+            if [ -n "$CLEAN_CHECKIN" ] && [ "$CLEAN_CHECKIN" = "$CLEAN_CF" ]; then
+              SMOKE_ARGS="$SMOKE_ARGS --portal-url=https://checkin.tutortime.ai"
+            else
+              echo "Skipping --portal-url (checkin.tutortime.ai does not yet alias ${CF_DOMAIN})."
+            fi
+
+            MANAGE_POPCORN=$(node -e "console.log(require('./infra/params/production.json').appStack.parameters.ManageLiveDnsRecords)")
+            if [ "$MANAGE_POPCORN" = "true" ]; then
+              SMOKE_ARGS="$SMOKE_ARGS --redirect-url=https://popcornmaths.com --expect-redirect-status=$REDIR_CODE"
+            else
+              echo "Skipping --redirect-url (ManageLiveDnsRecords is false)."
+            fi
+
+            node scripts/smoke-test.js $SMOKE_ARGS
           else
             echo "Pre-cutover deploy detected (tutortime.ai does not yet alias ${CF_DOMAIN}); testing via CloudFront endpoint..."
             node scripts/smoke-test.js \
