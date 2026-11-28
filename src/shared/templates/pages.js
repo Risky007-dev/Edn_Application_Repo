@@ -44,67 +44,60 @@ function renderFormStatus(formId) {
 function renderHomePage() {
   const hp = content.homepage.hero;
   const bodyHtml = `
-    <!-- Screen 1: Split Editorial Hero (Flat Ivory Ground) -->
+    <!-- Screen 1: Editorial Split Hero -->
     <section class="hero-section hero-split-section">
       <div class="container hero-split-grid">
         <div class="hero-split-copy">
+          <p class="hero-eyebrow">Anguilla &middot; K&ndash;12 Tutoring &amp; Primary Maths</p>
           <h1 class="hero-headline">${escapeHtml(hp.headline.text)}</h1>
-          <p class="hero-tagline">${escapeHtml(hp.tagline.text)}</p>
           <p class="hero-subhead">${escapeHtml(hp.subhead.text)}</p>
 
           <div class="hero-ctas">
             <a href="/book" class="btn btn-primary btn-large">${escapeHtml(hp.ctaBook.text)}</a>
             <a href="#programmes" class="btn btn-secondary btn-large">${escapeHtml(hp.ctaExplore.text)}</a>
           </div>
-
-          <div class="hero-mascot-wrapper hero-mascot-compact">
-            <!-- TODO(mascot): Final cartoon of Kashamar will be swapped in here -->
-            ${renderGuideMascot({ expression: 'happy', size: 72, className: 'animated' })}
-            ${renderSpeechBubble({ text: escapeHtml(hp.mascotGreeting ? hp.mascotGreeting.text : "Hi! I'm your Tutor Time guide. Ready to explore learning that pops?") })}
-          </div>
         </div>
 
         <div class="hero-split-media">
-          <picture data-phone-fill>
-            <source media="(max-width: 639px)" srcset="/assets/photos/photo-f175117225-780x975.webp 780w" sizes="100vw">
-            <img src="/assets/photos/photo-f175117225.webp"
-                 srcset="/assets/photos/photo-f175117225-500.webp 500w, /assets/photos/photo-f175117225-960.webp 960w, /assets/photos/photo-f175117225-1280.webp 1280w, /assets/photos/photo-f175117225.webp 1920w"
-                 sizes="(max-width: 1023px) 100vw, 50vw"
-                 width="1920" height="1444"
-                 alt="Quiet wooden study desk with lamp and chair in natural daylight"
-                 fetchpriority="high" decoding="async"
-                 data-source="stand-in" data-subject="study-desk">
-          </picture>
+          <img src="/assets/photos/hero-studio.webp"
+               width="1376" height="768"
+               alt="Sunlit learning studio desk with wooden geometry tools, open notebook, brass lamp, and primary math blocks"
+               fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
 
-    <!-- Screen 2: Four Core Educational Pathways (Warm Cream Ground) -->
+    <!-- Screen 2: Four Core Educational Pathways -->
     <section id="programmes" class="programmes-section pathways-cream">
       <div class="container">
         <div class="section-header-left">
-          <h2>Our Core Educational Pathways</h2>
-          <p>Personalised learning experiences designed to inspire confidence and steady academic progress.</p>
+          <p class="section-kicker">Academic Programmes</p>
+          <h2>Four pathways built around how children learn</h2>
+          <p>Structured, encouraging support across foundational primary maths, one-to-one tutoring, and CPEA readiness.</p>
         </div>
 
         <div class="pathways-grid">
-          ${hp.options.map(opt => `
+          ${hp.options.map((opt, idx) => `
             <article class="pathway-card pathway-${escapeHtml(opt.key)}">
-              <div class="pathway-top-rule" aria-hidden="true"></div>
+              <div class="pathway-card-meta">
+                <div class="pathway-top-rule" aria-hidden="true"></div>
+                <span class="pathway-index">0${idx + 1}</span>
+              </div>
               <h3 class="pathway-title">${escapeHtml(opt.title.text)}</h3>
               <p class="pathway-name">${escapeHtml(opt.name.text)}</p>
               <p class="pathway-desc">${escapeHtml(opt.desc.text)}</p>
-              <a href="${escapeHtml(opt.href)}" class="pathway-link">${escapeHtml(opt.cta.text)}</a>
+              <a href="${escapeHtml(opt.href)}" class="pathway-link">${escapeHtml(opt.cta.text)} &rarr;</a>
             </article>
           `).join('')}
         </div>
       </div>
     </section>
 
-    <!-- Screen 3: Brand Band — Popcorn Math & Interactive Parent Tools -->
+    <!-- Screen 3: Interactive Practice & Parent Clarity Tools -->
     <section class="brand-band-section">
       <div class="container brand-band-grid">
         <div class="brand-band-copy">
+          <p class="section-kicker">Interactive Tools</p>
           <h2>Interactive Practice &amp; Parent Clarity Tools</h2>
           <p class="brand-band-lead">Try our kid-safe math mini-game, match your child to the right pathway, or run a quick CPEA readiness check.</p>
 
@@ -133,54 +126,57 @@ function renderHomePage() {
           </div>
         </div>
 
-        <div class="brand-band-media">
-          <img src="/assets/photos/photo-d183.webp"
-               srcset="/assets/photos/photo-d183-500.webp 500w, /assets/photos/photo-d183-960.webp 960w, /assets/photos/photo-d183.webp 1280w"
-               sizes="(max-width: 1023px) 100vw, 48vw"
-               width="1280" height="853"
-               alt="Open blank notebook with a ribbon marker and pencil on a wooden study table"
-               loading="lazy" decoding="async"
-               data-source="library-057" data-subject="desk">
+        <div class="brand-band-preview">
+          <div class="studio-preview-card">
+            <div class="studio-preview-header">
+              <span class="studio-preview-title">CPEA Readiness Preview</span>
+              <span class="studio-preview-meta">Math &middot; Language Arts</span>
+            </div>
+            <div class="studio-preview-question">
+              <p class="studio-preview-prompt">Sample check: Which fraction is equivalent to 3/4?</p>
+              <div class="studio-preview-choices" aria-hidden="true">
+                <span>6/10</span>
+                <span class="is-selected">9/12</span>
+                <span>4/6</span>
+                <span>12/20</span>
+              </div>
+            </div>
+            <div class="studio-preview-guide">
+              <!-- TODO(mascot): Final cartoon of Kashamar will be swapped in here -->
+              ${renderGuideMascot({ expression: 'happy', size: 56, className: 'animated' })}
+              ${renderSpeechBubble({ text: escapeHtml(hp.mascotGreeting ? hp.mascotGreeting.text : "Hi! I'm your Tutor Time guide. Ready to explore learning that pops?") })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Screen 4: Holiday Specials (3 Seasonal Programmes) -->
+    <!-- Screen 4: Holiday Specials -->
     <section id="holiday-specials" class="holiday-section">
       <div class="container">
-        <div class="holiday-intro-grid">
-          <div class="section-header-left">
-            <h2>Holiday Specials with Teacher Cassie</h2>
-            <p>Short, focused holiday intensives designed to keep skills sharp and build joyful momentum before the new term begins.</p>
-          </div>
-          <div class="holiday-intro-media">
-            <img src="/assets/photos/photo-c877.webp"
-                 srcset="/assets/photos/photo-c877-500.webp 500w, /assets/photos/photo-c877-960.webp 960w, /assets/photos/photo-c877.webp 1280w"
-                 sizes="(max-width: 1023px) 100vw, 40vw"
-                 width="1280" height="853"
-                 alt="Stacked study books prepared for holiday learning sessions"
-                 loading="lazy" decoding="async"
-                 data-source="library-057" data-subject="desk">
-          </div>
+        <div class="section-header-left">
+          <p class="section-kicker">Seasonal Intensives</p>
+          <h2>Holiday Specials with Teacher Cassie</h2>
+          <p>Short, focused holiday intensives designed to keep skills sharp and build calm momentum before the new term begins.</p>
         </div>
 
         <div class="holiday-grid">
           <article class="holiday-card">
-            <span class="holiday-meta">Ages 7&ndash;11 &bull; 5-Day Intensive</span>
+            <span class="holiday-meta">Ages 7&ndash;11 &middot; 5-Day Intensive</span>
             <h3>Winter Spark Math Camp</h3>
             <p>Hands-on number fluency, Popcorn Math speed challenges, and confidence-building word problems in small, encouraging groups.</p>
             <a href="/book?interest=popcorn-math" class="btn btn-secondary">Reserve a Spot</a>
           </article>
 
           <article class="holiday-card holiday-card-featured">
-            <span class="holiday-meta">Ages 9&ndash;12 &bull; Exam Clinic</span>
+            <span class="holiday-meta">Ages 9&ndash;12 &middot; Exam Clinic</span>
             <h3>Festive CPEA Sprint &amp; Past-Paper Studio</h3>
             <p>Focused holiday prep covering timed reasoning, step-by-step error review, and calm test-taking habits ahead of exam term.</p>
             <a href="/book?interest=traditional-tutoring" class="btn btn-primary">Book Holiday Sprint</a>
           </article>
 
           <article class="holiday-card">
-            <span class="holiday-meta">All Primary Levels &bull; Diagnostic</span>
+            <span class="holiday-meta">All Primary Levels &middot; Diagnostic</span>
             <h3>New Year Reading &amp; Numeracy Jumpstart</h3>
             <p>A fresh-start academic check-in with personalised goal setting and a two-week roadmap so your child steps into January ahead.</p>
             <a href="/book?interest=concierge" class="btn btn-secondary">Claim Jumpstart</a>
@@ -215,8 +211,7 @@ function renderHomePage() {
     bodyHtml,
     currentPath: '/',
     pageType: 'service',
-    siteKind: 'other',
-    photoCredit: 'Photographs: Orf3us (CC BY-SA 4.0, Wikimedia Commons) & taste-skill library (stand-in frames).'
+    siteKind: 'other'
   });
 }
 
