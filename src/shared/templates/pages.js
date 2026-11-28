@@ -59,7 +59,7 @@ function renderHomePage() {
 
           <div class="hero-mascot-wrapper hero-mascot-compact">
             <!-- TODO(mascot): Final cartoon of Kashamar will be swapped in here -->
-            ${renderGuideMascot({ expression: 'happy', size: 84, className: 'animated' })}
+            ${renderGuideMascot({ expression: 'happy', size: 72, className: 'animated' })}
             ${renderSpeechBubble({ text: escapeHtml(hp.mascotGreeting ? hp.mascotGreeting.text : "Hi! I'm your Tutor Time guide. Ready to explore learning that pops?") })}
           </div>
         </div>
