@@ -71,12 +71,11 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
 
       <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
         <ul class="nav-list">
-          <li class="nav-item"><a href="/" class="nav-link ${currentPath === '/' ? 'active' : ''}">Home</a></li>
           <li class="nav-item"><a href="/about" class="nav-link ${currentPath === '/about' ? 'active' : ''}">About</a></li>
           
           <li class="nav-item dropdown">
             <button type="button" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-              Our Services <span class="arrow" aria-hidden="true">▾</span>
+              Programmes <span class="arrow" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu">
               <li><a href="/services/traditional-tutoring" class="dropdown-link">Personalised Tutoring</a></li>
@@ -170,7 +169,7 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
           <li><a href="/contact">Contact Us</a></li>
           <li><a href="/book">Book a Consultation</a></li>
           <li><a href="/faq">FAQ</a></li>
-          ${whatsappLink ? `<li><a href="${escapeHtml(whatsappLink)}" class="whatsapp-link" target="_blank" rel="noopener noreferrer">💬 WhatsApp Teacher Cassie</a></li>` : ''}
+          ${whatsappLink ? `<li><a href="${escapeHtml(whatsappLink)}" class="whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Teacher Cassie</a></li>` : ''}
         </ul>
       </div>
     </div>

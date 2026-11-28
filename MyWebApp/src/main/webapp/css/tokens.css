@@ -75,9 +75,9 @@
   /* ==========================================================================
      1. GLOBAL TYPOGRAPHY & LAYOUT
      ========================================================================== */
-  --font-family-base: system-ui, -apple-system, "Segoe UI", "Quicksand", Roboto, sans-serif;
-  --font-family-heading: "Fredoka", "Quicksand", system-ui, -apple-system, sans-serif;
-  --font-family-playful: "Reenie Beanie", cursive, sans-serif;
+  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-heading: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-family-playful: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --font-size-xs: 0.75rem;    /* 12px */
@@ -128,39 +128,38 @@
      4. DEFAULT THEME: WARM PAPER & INK (CALM, STRUCTURED, CREDIBLE)
      ========================================================================== */
   --color-bg-primary: #FAF8F3;
-  --color-bg-secondary: #F3EFE6;
-  --color-bg-subtle: #ECE7DC;
+  --color-bg-secondary: #F2EFE7;
+  --color-bg-subtle: #EAE5DA;
   --color-card-bg: #FFFFFF;
-  --color-card-border: rgba(28, 36, 52, 0.09);
-  --color-border-subtle: rgba(28, 36, 52, 0.08);
-  --color-text-primary: #1C2434;
-  --color-text-secondary: #4A5568;
-  --color-text-muted: #647082;
+  --color-card-border: rgba(17, 24, 39, 0.09);
+  --color-border-subtle: rgba(17, 24, 39, 0.08);
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #6B7280;
   --color-input-bg: #FFFFFF;
-  --color-input-border: rgba(28, 36, 52, 0.16);
+  --color-input-border: rgba(17, 24, 39, 0.16);
   --color-header-bg: rgba(250, 248, 243, 0.94);
   --color-mobile-nav-bg: rgba(250, 248, 243, 0.98);
   --color-dropdown-bg: #FFFFFF;
-  --color-footer-bg: #F3EFE6;
-  --color-footer-border: rgba(28, 36, 52, 0.08);
+  --color-footer-bg: #F2EFE7;
+  --color-footer-border: rgba(17, 24, 39, 0.08);
   --color-hero-bg: var(--color-bg-primary);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.07);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.06);
 
   --body-bg-gradient: var(--color-bg-primary);
 
   /* ==========================================================================
      5. SERVICE BRAND COLOR TOKENS
-     Owner: Update values below when finalized brand guidelines are delivered.
      ========================================================================== */
 
-  /* --- Tutor Time Main Platform (Deep Turquoise in light mode for readability) --- */
-  --color-brand-tt-primary: #00A896;
-  --color-brand-tt-secondary: #FF7C24;
-  --color-brand-tt-accent: #028090;
-  --color-brand-tt-bg-glow: rgba(0, 168, 150, 0.12);
+  /* --- Tutor Time Main Platform (Refined Academic Teal) --- */
+  --color-brand-tt-primary: #0F766E;
+  --color-brand-tt-secondary: #B45309;
+  --color-brand-tt-accent: #0D5C56;
+  --color-brand-tt-bg-glow: rgba(15, 118, 110, 0.08);
 
   /* --- Service 1: Popcorn Math (From Official Logo) --- */
   --color-brand-popcorn-primary: #E62B25;
