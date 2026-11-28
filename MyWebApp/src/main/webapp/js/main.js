@@ -252,4 +252,28 @@ document.addEventListener('DOMContentLoaded', () => {
       window.print();
     });
   }
+
+  // 8. Smooth Scroll-Reveal Animations (progressive enhancement)
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll(
+      '.pathway-card, .brand-tool-row, .holiday-card, .programme-card, .service-card, .feature-card, .accordion-item'
+    );
+    if (revealTargets.length > 0) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+      revealTargets.forEach((el, idx) => {
+        el.classList.add('scroll-reveal');
+        el.style.transitionDelay = `${(idx % 4) * 70}ms`;
+        observer.observe(el);
+      });
+    }
+  }
 });
