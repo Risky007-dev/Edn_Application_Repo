@@ -71,11 +71,12 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
 
       <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
         <ul class="nav-list">
+          <li class="nav-item"><a href="/" class="nav-link ${currentPath === '/' ? 'active' : ''}">Home</a></li>
           <li class="nav-item"><a href="/about" class="nav-link ${currentPath === '/about' ? 'active' : ''}">About</a></li>
           
           <li class="nav-item dropdown">
             <button type="button" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-              Programmes <span class="arrow" aria-hidden="true">▾</span>
+              Our Services <span class="arrow" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu">
               <li><a href="/services/traditional-tutoring" class="dropdown-link">Personalised Tutoring</a></li>
@@ -108,10 +109,14 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch visual theme" title="Toggle light and dark theme">
-          <svg class="theme-icon light-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="theme-icon dark-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <span class="theme-mode-text">Theme</span>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle between Light Mode and Dark Mode">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-thumb">
+              <span class="theme-icon light-icon">☀️</span>
+              <span class="theme-icon dark-icon">🌙</span>
+            </span>
+          </span>
+          <span class="theme-mode-text sr-only">Theme</span>
         </button>
 
         <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
@@ -136,7 +141,7 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
           <img src="/assets/logos/tutor-time-logo.png" alt="Tutor Time Logo" class="footer-logo" width="40" height="40">
           <h3>Tutor Time</h3>
         </div>
-        <p class="footer-tagline">Where Learning Pops, Confidence Grows, and Students Succeed</p>
+        <p class="footer-tagline">Where Learning Pops, Confidence Grows &amp; Students Succeed!</p>
         <p class="footer-legal-notice" data-todo="legal">Operating on Anguilla &bull; Personalised Tutoring &amp; Hands-On Primary Maths.</p>
       </div>
 
@@ -169,7 +174,7 @@ function renderLayout({ title, description, bodyHtml, currentPath = '/', extraSc
           <li><a href="/contact">Contact Us</a></li>
           <li><a href="/book">Book a Consultation</a></li>
           <li><a href="/faq">FAQ</a></li>
-          ${whatsappLink ? `<li><a href="${escapeHtml(whatsappLink)}" class="whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Teacher Cassie</a></li>` : ''}
+          ${whatsappLink ? `<li><a href="${escapeHtml(whatsappLink)}" class="whatsapp-link" target="_blank" rel="noopener noreferrer">💬 WhatsApp Teacher Cassie</a></li>` : ''}
         </ul>
       </div>
     </div>
