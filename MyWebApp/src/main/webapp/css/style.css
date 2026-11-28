@@ -800,9 +800,22 @@ h1, h2, h3, h4, h5, h6,
 .site-footer {
   margin-top: auto;
   background: var(--color-footer-bg);
-  border-top: 1px solid var(--color-footer-border);
-  padding-top: var(--space-12);
+  padding-top: var(--space-8);
+  position: relative;
   transition: background-color var(--transition-normal);
+}
+
+.footer-wave {
+  background: var(--color-bg-secondary);
+  line-height: 0;
+  margin-top: calc(var(--space-8) * -1);
+  margin-bottom: var(--space-8);
+}
+
+.footer-wave svg {
+  display: block;
+  width: 100%;
+  height: 52px;
 }
 
 .footer-container {
@@ -1301,27 +1314,66 @@ h1, h2, h3, h4, h5, h6,
 /* ==========================================================================
    TASTE-SKILL EDITORIAL LANDING PAGE (Flat Grounds, Real Photos, Equal Edges)
    ========================================================================== */
-.hero-split-section {
+.hero-banner-section {
   background: var(--color-bg-primary);
-  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
-}
-
-.hero-split-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: center;
+  padding: 0 0 var(--space-12) 0;
   text-align: left;
 }
 
-.hero-split-copy .hero-ctas {
+.hero-banner-media {
+  width: 100%;
+  max-height: 380px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.hero-banner-media picture,
+.hero-banner-media img {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.hero-welcome-card {
+  position: relative;
+  z-index: 2;
+  margin-top: -64px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.hero-welcome-copy .hero-ctas {
   justify-content: flex-start;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 .hero-mascot-compact {
-  justify-content: flex-start;
-  margin: 0.75rem 0 0;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hero-banner-media,
+  .hero-banner-media img {
+    height: 240px;
+  }
+
+  .hero-welcome-card {
+    margin-top: -36px;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-mascot-compact {
+    justify-content: flex-start;
+  }
 }
 
 .hero-split-media picture,
