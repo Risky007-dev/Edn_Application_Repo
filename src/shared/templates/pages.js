@@ -44,17 +44,32 @@ function renderFormStatus(formId) {
 function renderHomePage() {
   const hp = content.homepage.hero;
   const bodyHtml = `
-    <!-- Screen 1: Split Editorial Hero (Flat Ivory Ground) -->
-    <section class="hero-section hero-split-section">
-      <div class="container hero-split-grid">
-        <div class="hero-split-copy">
-          <h1 class="hero-headline">${escapeHtml(hp.headline.text)}</h1>
-          <p class="hero-tagline">${escapeHtml(hp.tagline.text)}</p>
-          <p class="hero-subhead">${escapeHtml(hp.subhead.text)}</p>
+    <!-- Screen 1: Full-Width Photo Banner + Overlapping Welcome Card -->
+    <section class="hero-section hero-banner-section">
+      <div class="hero-banner-media">
+        <picture data-phone-fill>
+          <source media="(max-width: 639px)" srcset="/assets/photos/photo-f175117225-780x975.webp 780w" sizes="100vw">
+          <img src="/assets/photos/photo-f175117225.webp"
+               srcset="/assets/photos/photo-f175117225-500.webp 500w, /assets/photos/photo-f175117225-960.webp 960w, /assets/photos/photo-f175117225-1280.webp 1280w, /assets/photos/photo-f175117225.webp 1920w"
+               sizes="100vw"
+               width="1920" height="1444"
+               alt="Quiet wooden study desk with lamp and chair in natural daylight"
+               fetchpriority="high" decoding="async"
+               data-source="stand-in" data-subject="study-desk">
+        </picture>
+      </div>
 
-          <div class="hero-ctas">
-            <a href="/book" class="btn btn-primary btn-large">${escapeHtml(hp.ctaBook.text)}</a>
-            <a href="#programmes" class="btn btn-secondary btn-large">${escapeHtml(hp.ctaExplore.text)}</a>
+      <div class="container">
+        <div class="hero-welcome-card">
+          <div class="hero-welcome-copy">
+            <h1 class="hero-headline">${escapeHtml(hp.headline.text)}</h1>
+            <p class="hero-tagline">${escapeHtml(hp.tagline.text)}</p>
+            <p class="hero-subhead">${escapeHtml(hp.subhead.text)}</p>
+
+            <div class="hero-ctas">
+              <a href="/book" class="btn btn-primary btn-large">${escapeHtml(hp.ctaBook.text)}</a>
+              <a href="#programmes" class="btn btn-secondary btn-large">${escapeHtml(hp.ctaExplore.text)}</a>
+            </div>
           </div>
 
           <div class="hero-mascot-wrapper hero-mascot-compact">
@@ -62,19 +77,6 @@ function renderHomePage() {
             ${renderGuideMascot({ expression: 'happy', size: 84, className: 'animated' })}
             ${renderSpeechBubble({ text: escapeHtml(hp.mascotGreeting ? hp.mascotGreeting.text : "Hi! I'm your Tutor Time guide. Ready to explore learning that pops?") })}
           </div>
-        </div>
-
-        <div class="hero-split-media">
-          <picture data-phone-fill>
-            <source media="(max-width: 639px)" srcset="/assets/photos/photo-f175117225-780x975.webp 780w" sizes="100vw">
-            <img src="/assets/photos/photo-f175117225.webp"
-                 srcset="/assets/photos/photo-f175117225-500.webp 500w, /assets/photos/photo-f175117225-960.webp 960w, /assets/photos/photo-f175117225-1280.webp 1280w, /assets/photos/photo-f175117225.webp 1920w"
-                 sizes="(max-width: 1023px) 100vw, 50vw"
-                 width="1920" height="1444"
-                 alt="Quiet wooden study desk with lamp and chair in natural daylight"
-                 fetchpriority="high" decoding="async"
-                 data-source="stand-in" data-subject="study-desk">
-          </picture>
         </div>
       </div>
     </section>
