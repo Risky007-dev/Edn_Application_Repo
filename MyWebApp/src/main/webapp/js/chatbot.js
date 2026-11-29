@@ -95,6 +95,22 @@
       var msgDiv = document.createElement('div');
       msgDiv.className = 'chatbot-msg chatbot-msg-' + role;
 
+      if (role === 'assistant') {
+        var avatarSrc = root && root.getAttribute('data-avatar-src');
+        if (avatarSrc) {
+          var avatarImg = document.createElement('img');
+          avatarImg.src = avatarSrc;
+          avatarImg.alt = '';
+          avatarImg.setAttribute('aria-hidden', 'true');
+          avatarImg.className = 'chatbot-msg-avatar';
+          avatarImg.width = 28;
+          avatarImg.height = 28;
+          avatarImg.loading = 'lazy';
+          avatarImg.decoding = 'async';
+          msgDiv.appendChild(avatarImg);
+        }
+      }
+
       var bubbleDiv = document.createElement('div');
       bubbleDiv.className = 'chatbot-bubble';
       bubbleDiv.textContent = text;

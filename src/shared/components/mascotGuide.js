@@ -8,20 +8,46 @@
 
 const config = require('../config');
 
-function renderGuideMascot({ expression = 'neutral', size = 96, className = '', id = '', assetConfig = config.mascots?.guide } = {}) {
+function renderGuideMascot({
+  expression = 'neutral',
+  size = 96,
+  width = null,
+  height = null,
+  className = '',
+  id = '',
+  alt = '',
+  eager = false,
+  decorative = false,
+  assetConfig = config.mascots?.guide
+} = {}) {
   const safeId = id ? ` id="${id}"` : '';
   const safeClass = ['mascot-guide', className].filter(Boolean).join(' ');
   const altBase = (assetConfig && assetConfig.alt) || 'Tutor Time Guide avatar';
 
-  // Swappable static image mode: driven by config.mascots.guide
+  // Swappable static/animated image mode: driven by config.mascots.guide
   const exprMap = assetConfig && assetConfig.expressions && typeof assetConfig.expressions === 'object'
     ? assetConfig.expressions
+    : null;
+  const stillMap = assetConfig && assetConfig.stills && typeof assetConfig.stills === 'object'
+    ? assetConfig.stills
     : null;
   const imgSrc = (exprMap && exprMap[expression]) || (assetConfig && assetConfig.imagePath) || null;
 
   if (imgSrc) {
+    const w = width || size;
+    const h = height || size;
+    const loadingAttr = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    const altText = decorative ? '' : (alt || `${altBase} (${expression})`);
+    const ariaHiddenAttr = decorative ? ' aria-hidden="true"' : '';
     const exprAttr = exprMap ? ` data-expressions='${JSON.stringify(exprMap)}'` : '';
-    return `<img${safeId} src="${imgSrc}" alt="${altBase} (${expression})" class="${safeClass} mascot-guide-img" width="${size}" height="${size}" data-expression="${expression}"${exprAttr}>`;
+    const stillAttr = stillMap ? ` data-stills='${JSON.stringify(stillMap)}'` : '';
+    const imgTag = `<img${safeId} src="${imgSrc}" alt="${altText}"${ariaHiddenAttr} class="${safeClass} mascot-guide-img" width="${w}" height="${h}" ${loadingAttr} decoding="async" data-expression="${expression}"${exprAttr}${stillAttr}>`;
+
+    const stillSrc = stillMap && stillMap[expression];
+    if (stillSrc && stillSrc !== imgSrc) {
+      return `<picture class="mascot-picture">${`<source media="(prefers-reduced-motion: reduce)" srcset="${stillSrc}">`}${imgTag}</picture>`;
+    }
+    return imgTag;
   }
 
   // Expression-specific facial SVG elements

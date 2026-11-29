@@ -4,10 +4,28 @@
  */
 
 const { renderGuideMascot } = require('../components/mascotGuide');
+const config = require('../config');
 
 function renderChatWidget({ available = true } = {}) {
-  const guideIcon = renderGuideMascot({ expression: 'happy', size: 36 });
-  const guideHeaderAvatar = renderGuideMascot({ expression: 'neutral', size: 38 });
+  const guideIcon = renderGuideMascot({
+    expression: 'chat',
+    width: 64,
+    height: 64,
+    className: 'chatbot-breakout-img chatbot-launcher-cassie',
+    decorative: true
+  });
+  const guideHeaderAvatar = renderGuideMascot({
+    expression: 'chat',
+    width: 78,
+    height: 78,
+    className: 'chatbot-breakout-img chatbot-header-cassie',
+    decorative: true
+  });
+  const msgAvatarSrc = (config.mascots && config.mascots.guide && (config.mascots.guide.expressions?.chat || config.mascots.guide.expressions?.neutral || config.mascots.guide.imagePath)) || '';
+  const msgAvatarHtml = msgAvatarSrc
+    ? `<img src="${msgAvatarSrc}" alt="" aria-hidden="true" class="chatbot-msg-avatar" width="28" height="28" loading="lazy" decoding="async">`
+    : '';
+  const avatarAttr = msgAvatarSrc ? ` data-avatar-src="${msgAvatarSrc}"` : '';
   const unavailableAttr = available ? '' : ' data-chatbot-unavailable="true"';
   const greetingHtml = available
     ? `Hi there! I&#39;m the <strong>Tutor Time Helper</strong>, your AI study assistant. Ask me anything about our tutoring programmes, Popcorn Math, or general study tips!`
@@ -25,7 +43,7 @@ function renderChatWidget({ available = true } = {}) {
   const inputPlaceholder = available ? 'Ask a question...' : 'Chat is currently unavailable';
 
   return `
-    <div id="chatbot-root" class="chatbot-root"${unavailableAttr}>
+    <div id="chatbot-root" class="chatbot-root"${unavailableAttr}${avatarAttr}>
       <!-- Floating Launch Bubble -->
       <button type="button" id="chatbot-toggle-btn" class="chatbot-toggle-btn" aria-expanded="false" aria-controls="chatbot-panel" aria-label="Open Tutor Time Helper AI Chat">
         <span class="chatbot-toggle-avatar" aria-hidden="true">${guideIcon}</span>
@@ -37,7 +55,7 @@ function renderChatWidget({ available = true } = {}) {
         <header class="chatbot-header">
           <div class="chatbot-header-info">
             <span class="chatbot-header-avatar" aria-hidden="true">${guideHeaderAvatar}</span>
-            <div>
+            <div class="chatbot-header-titles">
               <h2 class="chatbot-title">Tutor Time Helper</h2>
               <span class="chatbot-subtitle">${available ? 'AI Learning Assistant' : 'Currently Unavailable'}</span>
             </div>
@@ -54,6 +72,7 @@ function renderChatWidget({ available = true } = {}) {
         <!-- Chat Conversation Messages Log -->
         <div id="chatbot-messages" class="chatbot-messages" role="log" aria-live="polite" aria-atomic="false">
           <div class="chatbot-msg chatbot-msg-assistant">
+            ${msgAvatarHtml}
             <div class="chatbot-bubble">
               ${greetingHtml}
             </div>

@@ -182,6 +182,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function renderStatusWithMascot(statusEl, kind, messageHtml, isHtml) {
+    const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const src = kind === 'success'
+      ? (reduced ? statusEl.getAttribute('data-mascot-success-still') : statusEl.getAttribute('data-mascot-success'))
+      : statusEl.getAttribute('data-mascot-error');
+
+    statusEl.innerHTML = '';
+    if (src) {
+      const wrap = document.createElement('div');
+      wrap.className = 'form-status-with-mascot';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = kind === 'success' ? 'Teacher Cassie celebrating your submission' : 'Teacher Cassie encouraging you to try again';
+      img.className = 'form-status-mascot-img';
+      img.width = 64;
+      img.height = 86;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const body = document.createElement('div');
+      body.className = 'form-status-mascot-copy';
+      if (isHtml) body.innerHTML = messageHtml;
+      else body.textContent = messageHtml;
+      wrap.appendChild(img);
+      wrap.appendChild(body);
+      statusEl.appendChild(wrap);
+    } else if (isHtml) {
+      statusEl.innerHTML = messageHtml;
+    } else {
+      statusEl.textContent = messageHtml;
+    }
+  }
+
   // 2. Generic Pipeline Form Submission
   const forms = document.querySelectorAll('form[data-form-type]');
 
@@ -222,14 +254,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Handle unchecked consent
       if (!payload.consent) {
         statusEl.className = 'form-status error';
-        statusEl.textContent = 'You must agree to the privacy policy to proceed.';
+        renderStatusWithMascot(statusEl, 'error', 'You must agree to the privacy policy to proceed.', false);
         return;
       }
 
       // Handle unchecked 18+ confirmation for presenter
       if (formType === 'presenter-application' && !payload.ageConfirmation) {
         statusEl.className = 'form-status error';
-        statusEl.textContent = 'You must confirm that you are 18 years of age or older.';
+        renderStatusWithMascot(statusEl, 'error', 'You must confirm that you are 18 years of age or older.', false);
         return;
       }
 
@@ -249,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (res.ok) {
           statusEl.className = 'form-status success';
-          statusEl.textContent = data.message || 'Submission successful! Thank you.';
+          renderStatusWithMascot(statusEl, 'success', data.message || 'Submission successful! Thank you.', false);
           form.reset();
           if (cvUploadStatus) {
             cvUploadStatus.textContent = '';
@@ -258,14 +290,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           statusEl.className = 'form-status error';
           if (data.errors && Array.isArray(data.errors)) {
-            statusEl.innerHTML = `<strong>Please correct the following errors:</strong><ul>${data.errors.map(err => `<li>${err}</li>`).join('')}</ul>`;
+            renderStatusWithMascot(statusEl, 'error', `<strong>Please correct the following errors:</strong><ul>${data.errors.map(err => `<li>${err}</li>`).join('')}</ul>`, true);
           } else {
-            statusEl.textContent = data.message || 'Submission failed. Please check your entries.';
+            renderStatusWithMascot(statusEl, 'error', data.message || 'Submission failed. Please check your entries.', false);
           }
         }
       } catch (err) {
         statusEl.className = 'form-status error';
-        statusEl.textContent = 'Network or server error. Please try again later.';
+        renderStatusWithMascot(statusEl, 'error', 'Network or server error. Please try again later.', false);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
