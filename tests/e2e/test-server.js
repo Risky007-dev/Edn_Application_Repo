@@ -85,9 +85,34 @@ function mockAnthropicSdk() {
   };
 }
 
+// Strip upgrade-insecure-requests from CSP in local E2E test server so WebKit (iPhone 12)
+// does not upgrade http://127.0.0.1 subresources to https:// (no app code modified).
+function stripUpgradeInsecureRequestsForLocalHttp() {
+  const secPath = require.resolve(path.join(ROOT_DIR, 'src/shared/middleware/security'));
+  const sec = require(secPath);
+  const origHelmet = sec.helmetMiddleware;
+  sec.helmetMiddleware = function e2eHelmetWrapper(req, res, next) {
+    return origHelmet(req, res, (err) => {
+      if (!err) {
+        const csp = res.getHeader('Content-Security-Policy');
+        if (typeof csp === 'string' && csp.includes('upgrade-insecure-requests')) {
+          const updated = csp
+            .split(';')
+            .map((d) => d.trim())
+            .filter((d) => d && d.toLowerCase() !== 'upgrade-insecure-requests')
+            .join('; ');
+          res.setHeader('Content-Security-Policy', updated);
+        }
+      }
+      next(err);
+    });
+  };
+}
+
 async function start() {
   await seedPortalTestUser();
   mockAnthropicSdk();
+  stripUpgradeInsecureRequestsForLocalHttp();
   require(path.join(ROOT_DIR, 'server.js'));
 }
 

@@ -25,12 +25,19 @@ test.describe('Mascots, Assets & Accessibility (Axe)', () => {
 
     for (const route of ['/', '/services/popcorn-math', '/popcorn-math/play', '/readiness-check']) {
       await page.goto(route, { waitUntil: 'networkidle' });
-      await page.evaluate(() => {
-        for (const img of Array.from(document.querySelectorAll('img'))) {
-          img.scrollIntoView();
+      await page.evaluate(async () => {
+        const imgs = Array.from(document.querySelectorAll('img'));
+        for (const img of imgs) {
+          img.scrollIntoView({ behavior: 'instant', block: 'center' });
+          if (!img.complete) {
+            await new Promise((resolve) => {
+              const timer = setTimeout(resolve, 4000);
+              img.addEventListener('load', () => { clearTimeout(timer); resolve(); }, { once: true });
+              img.addEventListener('error', () => { clearTimeout(timer); resolve(); }, { once: true });
+            });
+          }
         }
       });
-      await page.waitForLoadState('networkidle');
       const brokenImages = await page.evaluate(() => {
         return Array.from(document.querySelectorAll('img'))
           .filter((img) => img.offsetParent !== null && (!img.complete || img.naturalWidth === 0))
