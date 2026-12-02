@@ -697,6 +697,7 @@ function renderFaqPage() {
 
     <div class="container content-container">
       <section class="faq-accordion-section">
+        <h2 class="sr-only">Frequently Asked Questions</h2>
         <div class="accordion-list">
           ${fq.items.map((item, idx) => `
             <details class="accordion-item" ${idx === 0 ? 'open' : ''}>
@@ -900,6 +901,7 @@ function renderResourcesPage() {
 
     <div class="container content-container">
       <section class="content-block">
+        <h2 class="sr-only">Available Learning Resources</h2>
         <div class="service-grid">
           <div class="service-card">
             <h3>CPEA Readiness Check</h3>
