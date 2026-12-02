@@ -12,4 +12,7 @@ SECURITY_FINDINGS_PRIVATE.md
 *.xlsx
 *.csv
 tests/temp_test_env/
+tests/e2e/.tmp/
+playwright-report/
+test-results/
 MyWebApp/src/main/webapp/assets/mascots-local-preview/
