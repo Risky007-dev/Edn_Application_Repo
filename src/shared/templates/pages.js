@@ -697,6 +697,7 @@ function renderFaqPage() {
 
     <div class="container content-container">
       <section class="faq-accordion-section">
+        <h2 class="sr-only">Frequently Asked Questions</h2>
         <div class="accordion-list">
           ${fq.items.map((item, idx) => `
             <details class="accordion-item" ${idx === 0 ? 'open' : ''}>
@@ -900,6 +901,7 @@ function renderResourcesPage() {
 
     <div class="container content-container">
       <section class="content-block">
+        <h2 class="sr-only">Available Learning Resources</h2>
         <div class="service-grid">
           <div class="service-card">
             <h3>CPEA Readiness Check</h3>
@@ -963,7 +965,8 @@ function renderReadinessCheckPage() {
       <header class="readiness-hero-section">
         <div class="container text-center">
           <div class="readiness-official-disclaimer-pill" role="note">
-            <span>⚠️ Sample questions: not an official CPEA paper.</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Sample questions: not an official CPEA paper.</span>
           </div>
           <h1 class="readiness-page-title">CPEA Exam Readiness Check</h1>
           <p class="readiness-page-subhead">${escapeHtml(rp.subhead.text)}</p>
@@ -973,7 +976,7 @@ function renderReadinessCheckPage() {
             ${renderSpeechBubble({ text: "Welcome! Pick Mathematics or Language Arts to try 10 sample questions together.", id: 'readiness-speech-text' })}
           </div>
 
-          <div class="readiness-stars-container" aria-label="Progress star trail">
+          <div class="readiness-stars-container" role="group" aria-label="Progress star trail">
             <div id="readiness-stars-trail" class="stars-trail"></div>
           </div>
         </div>

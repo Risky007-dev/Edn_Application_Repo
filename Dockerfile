@@ -25,6 +25,8 @@ RUN CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=gcc \
 
 FROM node:24-alpine
 
+RUN apk upgrade --no-cache
+
 # AWS Lambda Web Adapter extension (no-op outside AWS Lambda)
 COPY --from=lwa-builder /src/target/x86_64-unknown-linux-musl/release/lambda-adapter /opt/extensions/lambda-adapter
 RUN chmod 0755 /opt/extensions/lambda-adapter

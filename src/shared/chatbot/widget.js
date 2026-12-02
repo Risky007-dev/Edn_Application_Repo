@@ -47,7 +47,7 @@ function renderChatWidget({ available = true } = {}) {
       <!-- Floating Launch Bubble -->
       <button type="button" id="chatbot-toggle-btn" class="chatbot-toggle-btn" aria-expanded="false" aria-controls="chatbot-panel" aria-label="Open Tutor Time Helper AI Chat">
         <span class="chatbot-toggle-avatar" aria-hidden="true">${guideIcon}</span>
-        <span class="chatbot-toggle-badge" aria-hidden="true">${available ? '💬 Chat' : '💬 Chat (Offline)'}</span>
+        <span class="chatbot-toggle-badge" aria-hidden="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${available ? 'Chat' : 'Chat (Offline)'}</span>
       </button>
 
       <!-- Chat Drawer Panel -->

@@ -126,7 +126,10 @@ async function run() {
     assert('Rendered HTML canonical og:url uses configured SITE_URL', homeRes.body.includes('property="og:url" content="https://test-preview.tutortime.ai/"'));
 
     console.log('\n--- 3. Multi-Device Viewport Audit (360px, 768px, 1200px) ---');
-    if (chromium) {
+    const hasChromiumBinary = chromium && (() => {
+      try { return fs.existsSync(chromium.executablePath()); } catch (_) { return false; }
+    })();
+    if (hasChromiumBinary) {
       const browser = await chromium.launch();
       for (const width of [360, 768, 1200]) {
         const page = await browser.newPage();
@@ -138,7 +141,7 @@ async function run() {
       }
       await browser.close();
     } else {
-      console.log('  [SKIP] Playwright browser not available in this environment');
+      console.log('  [SKIP] Playwright browser binary not installed in this environment (covered by e2e job)');
     }
 
   } finally {
