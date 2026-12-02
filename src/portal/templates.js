@@ -117,7 +117,7 @@ function renderLoginPage({ base, error }) {
           Protected workspace &bull; Encrypted sessions &bull; Not indexed
         </div>
       </aside>
-      <section class="portal-auth-main">
+      <main class="portal-auth-main">
         <h1>Sign in</h1>
         <p style="color:#4A5568;font-size:0.92rem;margin:0 0 1.25rem;">Enter your account details to open your school office.</p>
         ${error ? `<div class="portal-alert portal-alert-error" role="alert">${escapeHtml(error)}</div>` : ''}
@@ -132,7 +132,7 @@ function renderLoginPage({ base, error }) {
           </div>
           <button type="submit" class="portal-btn portal-btn-primary" style="width:100%;">Open Office</button>
         </form>
-      </section>
+      </main>
     </div>
   </div>
 </body>
