@@ -15,4 +15,5 @@ tests/temp_test_env/
 tests/e2e/.tmp/
 playwright-report/
 test-results/
+a11y-screenshots/
 MyWebApp/src/main/webapp/assets/mascots-local-preview/

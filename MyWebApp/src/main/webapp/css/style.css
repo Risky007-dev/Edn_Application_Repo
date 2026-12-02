@@ -378,7 +378,7 @@ h1, h2, h3, h4, h5, h6,
 .hero-tagline {
   font-family: var(--font-family-playful);
   font-size: clamp(2rem, 5vw, 3.2rem);
-  color: var(--color-brand-tt-secondary);
+  color: #C85200;
   font-weight: 400;
   margin-bottom: var(--space-3);
   line-height: 1.1;
@@ -1488,7 +1488,7 @@ h1, h2, h3, h4, h5, h6,
 
 /* Screen 3: Single Brand Band (Flat Deep Turquoise) */
 .brand-band-section {
-  background: #028090;
+  background: #027382;
   color: #FFFFFF;
   padding: 3.75rem 0;
 }
