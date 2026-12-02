@@ -973,7 +973,7 @@ function renderReadinessCheckPage() {
             ${renderSpeechBubble({ text: "Welcome! Pick Mathematics or Language Arts to try 10 sample questions together.", id: 'readiness-speech-text' })}
           </div>
 
-          <div class="readiness-stars-container" aria-label="Progress star trail">
+          <div class="readiness-stars-container" role="group" aria-label="Progress star trail">
             <div id="readiness-stars-trail" class="stars-trail"></div>
           </div>
         </div>
